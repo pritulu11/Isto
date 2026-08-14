@@ -1,0 +1,226 @@
+# Kode Password Gateway
+
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PHG | Private Access</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #0b1f33, #1d4266);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .brand {
+      margin-bottom: 25px;
+    }
+
+    .brand h2 {
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .login-card {
+      background: #ffffff;
+      color: #1d2b3a;
+      border-radius: 18px;
+      padding: 42px 35px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lock-icon {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: #eef3f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #173b61;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #6b7280;
+      margin-bottom: 28px;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #d6dce3;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #173b61;
+      box-shadow: 0 0 0 3px rgba(23, 59, 97, 0.12);
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      background: #173b61;
+      color: white;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0d2945;
+    }
+
+    .error-message {
+      display: none;
+      margin-top: 15px;
+      padding: 10px;
+      background: #fff0ee;
+      color: #c0392b;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 500px) {
+      .login-card {
+        padding: 35px 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <div class="brand">
+      <h2>Pelita Harapan Group</h2>
+    </div>
+
+    <div class="login-card">
+
+      <div class="lock-icon">🔒</div>
+
+      <h1>Private Access</h1>
+
+      <p class="description">
+        This website is intended for authorized users only.
+        Please enter the access password to continue.
+      </p>
+
+      <form id="loginForm">
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter access password"
+          required
+        >
+
+        <button type="submit">
+          ENTER
+        </button>
+
+        <div class="error-message" id="errorMessage">
+          Password is incorrect. Please try again.
+        </div>
+
+      </form>
+
+    </div>
+
+    <div class="footer">
+      © 2026 Pelita Harapan Group<br>
+      Authorized Access Only
+    </div>
+
+  </div>
+
+  <script>
+
+    /* ============================
+       PENGATURAN
+    ============================ */
+
+    // PASSWORD UNTUK MASUK
+    const CORRECT_PASSWORD = "tes123";
+
+    // GANTI DENGAN LINK GOOGLE SITES PHG ANDA
+    const DESTINATION_URL = "https://sites.google.com/view/dominggusberistopritulu/beranda";
+
+
+    /* ============================
+       SISTEM LOGIN
+    ============================ */
+
+    const loginForm = document.getElementById("loginForm");
+    const passwordInput = document.getElementById("password");
+    const errorMessage = document.getElementById("errorMessage");
+
+    loginForm.addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      if (passwordInput.value === CORRECT_PASSWORD) {
+
+        window.location.href = DESTINATION_URL;
+
+      } else {
+
+        errorMessage.style.display = "block";
+        passwordInput.value = "";
+        passwordInput.focus();
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
